@@ -169,6 +169,18 @@ class PROJJSONBuilderBase {
         result.id = this.getId(node);
         break;
 
+      case 'VERTCRS': {
+        result.type = 'VerticalCRS';
+        result.name = node[1];
+        const vdatum = node.find((child) => Array.isArray(child) && child[0] === 'VDATUM');
+        if (vdatum) {
+          result.datum = { type: 'VerticalReferenceFrame', name: vdatum[1] };
+        }
+        result.coordinate_system = { subtype: 'vertical', axis: this.extractAxes(node) };
+        result.id = this.getId(node);
+        break;
+      }
+
       case 'DATUM':
         result.type = 'GeodeticReferenceFrame';
         result.name = node[1];
