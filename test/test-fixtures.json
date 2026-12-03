@@ -2390,5 +2390,15 @@
       0.219
     ]
   }
+}, {
+  "code": "VERTCRS[\"MSL height\",VDATUM[\"Mean Sea Level\"],CS[vertical,1],AXIS[\"gravity-related height (H)\",up,LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Hydrography, drilling.\"],AREA[\"World.\"],BBOX[-90,-180,90,180]],ID[\"EPSG\",5714]]",
+  "value": {
+    "name": "MSL height",
+    "srsCode": "MSL height",
+    "axis": "u",
+    "units": "meter",
+    "to_meter": 1,
+    "title": "EPSG:5714"
+  }
 }
 ]
