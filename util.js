@@ -19,6 +19,12 @@ export function applyProjectionDefaults(wkt) {
     wkt.lat0 = d2r(wkt.lat1 > 0 ? 90 : -90);
     wkt.lat_ts = wkt.lat1;
     delete wkt.lat1;
+  } else if (wkt.k0 === undefined && !wkt.lat_ts && wkt.lat1 && normalizedProjName === 'stereographic north pole') {
+    // ESRI polar form: Standard_Parallel_1 is the latitude of true scale. With a scale factor the same name is oblique.
+    wkt.projName = 'stere';
+    wkt.lat0 = d2r(90);
+    wkt.lat_ts = wkt.lat1;
+    delete wkt.lat1;
   } else if (!wkt.lat_ts && wkt.lat0 && (normalizedProjName === 'polar stereographic' || normalizedProjName === 'polar stereographic (variant a)')) {
     wkt.lat_ts = wkt.lat0;
     wkt.lat0 = d2r(wkt.lat0 > 0 ? 90 : -90);
