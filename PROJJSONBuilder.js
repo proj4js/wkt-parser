@@ -169,6 +169,13 @@ class PROJJSONBuilderBase {
         result.id = this.getId(node);
         break;
 
+      case 'VERTCRS':
+        result.type = 'VerticalCRS';
+        result.name = node[1];
+        result.coordinate_system = { subtype: 'vertical', axis: this.extractAxes(node) };
+        result.id = this.getId(node);
+        break;
+
       case 'DATUM':
         result.type = 'GeodeticReferenceFrame';
         result.name = node[1];
