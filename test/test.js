@@ -81,3 +81,8 @@ fixtures.forEach((item, i) => {
     t.end();
   });
 });
+
+test('rejects too deeply nested WKT', t => {
+  t.throws(() => wktParser('A['.repeat(10000) + '"x"' + ']'.repeat(10000)), /nested too deeply/);
+  t.end();
+});

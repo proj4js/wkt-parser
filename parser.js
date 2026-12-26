@@ -6,6 +6,7 @@ var NUMBER = 3;
 var QUOTED = 4;
 var AFTERQUOTE = 5;
 var ENDED = -1;
+var MAX_DEPTH = 100;
 var whitespace = /\s/;
 var latin = /[A-Za-z]/;
 var keyword = /[A-Za-z84_]/;
@@ -114,7 +115,9 @@ Parser.prototype.keyword = function(char) {
   if (char === '[' || char === '(') {
     var newObjects = [];
     newObjects.push(this.word);
-    this.level++;
+    if (++this.level > MAX_DEPTH) {
+      throw new Error('WKT is nested too deeply, index ' + this.place);
+    }
     if (this.root === null) {
       this.root = newObjects;
     } else {
