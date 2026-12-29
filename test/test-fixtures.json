@@ -2400,5 +2400,20 @@
     "to_meter": 1,
     "title": "EPSG:5714"
   }
+}, {
+  "code": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+  "value": {
+    "projName": "longlat",
+    "axis": "neu",
+    "units": "degree",
+    "to_meter": 111319.4907932736,
+    "datumCode": "wgs84",
+    "ellps": "WGS 84",
+    "a": 6378137,
+    "rf": 298.257223563,
+    "name": "WGS 84",
+    "srsCode": "WGS 84",
+    "title": "EPSG:4326"
+  }
 }
 ]
