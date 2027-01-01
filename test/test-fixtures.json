@@ -2271,6 +2271,56 @@
     "title": "EPSG:3089"
   }
 }, {
+  "code": "PROJCRS[\"RDN2008 / UTM zone 32N\",BASEGEOGCRS[\"RDN2008\",DATUM[\"Rete Dinamica Nazionale 2008\",ELLIPSOID[\"GRS 1980\",6378137,298.257222101]],UNIT[\"degree\",0.0174532925199433]],CONVERSION[\"UTM zone 32N\",METHOD[\"Transverse Mercator\"],PARAMETER[\"Latitude of natural origin\",0],PARAMETER[\"Longitude of natural origin\",9],PARAMETER[\"Scale factor at natural origin\",0.9996],PARAMETER[\"False easting\",500000],PARAMETER[\"False northing\",0]],CS[Cartesian,2],AXIS[\"(E)\",east],AXIS[\"(N)\",north],UNIT[\"metre\",1],USAGE[SCOPE[\"GIS.\"],AREA[\"Italy - onshore and offshore - west of 12°E.\"],BBOX[36.53,5.93,47.04,12]],ID[\"EPSG\",7791]]",
+  "value": {
+    "projName": "Transverse Mercator",
+    "name": "RDN2008 / UTM zone 32N",
+    "srsCode": "RDN2008 / UTM zone 32N",
+    "ellps": "GRS 1980",
+    "a": 6378137,
+    "rf": 298.257222101,
+    "axis": "enu",
+    "datumCode": "RDN2008",
+    "latitude_of_natural_origin": 0,
+    "longitude_of_natural_origin": 0.15707963267948966,
+    "scale_factor_at_natural_origin": 0.9996,
+    "false_easting": 500000,
+    "false_northing": 0,
+    "units": "meter",
+    "to_meter": 1,
+    "title": "EPSG:7791",
+    "lat0": 0,
+    "long0": 0.15707963267948966,
+    "x0": 500000,
+    "y0": 0,
+    "k0": 0.9996
+  }
+}, {
+  "code": "PROJCRS[\"Carthage / Sud Tunisie\",BASEGEOGCRS[\"Carthage\",DATUM[\"Carthage\",ELLIPSOID[\"Clarke 1880 (IGN)\",6378249.2,293.466021293627]],UNIT[\"degree\",0.0174532925199433]],CONVERSION[\"Sud Tunisie\",METHOD[\"Lambert Conic Conformal (1SP)\"],PARAMETER[\"Latitude of natural origin\",37,UNIT[\"grad\",0.0157079632679489]],PARAMETER[\"Longitude of natural origin\",11,UNIT[\"grad\",0.0157079632679489]],PARAMETER[\"Scale factor at natural origin\",0.999625769],PARAMETER[\"False easting\",500000],PARAMETER[\"False northing\",300000]],CS[Cartesian,2],AXIS[\"easting (X)\",east],AXIS[\"northing (Y)\",north],UNIT[\"metre\",1],USAGE[SCOPE[\"Engineering survey, topographic mapping.\"],AREA[\"Tunisia - onshore south of 38.5 grads North (34°39'N) .\"],BBOX[30.23,7.49,34.66,11.59]],ID[\"EPSG\",22392]]",
+  "value": {
+    "projName": "Lambert Conic Conformal (1SP)",
+    "name": "Carthage / Sud Tunisie",
+    "srsCode": "Carthage / Sud Tunisie",
+    "ellps": "Clarke 1880 (IGN)",
+    "a": 6378249.2,
+    "rf": 293.466021293627,
+    "axis": "enu",
+    "datumCode": "Carthage",
+    "latitude_of_natural_origin": 0.5811946409141093,
+    "longitude_of_natural_origin": 0.17278759594743792,
+    "scale_factor_at_natural_origin": 0.999625769,
+    "false_easting": 500000,
+    "false_northing": 300000,
+    "units": "meter",
+    "to_meter": 1,
+    "title": "EPSG:22392",
+    "lat0": 0.5811946409141093,
+    "long0": 0.17278759594743792,
+    "x0": 500000,
+    "y0": 300000,
+    "k0": 0.999625769
+  }
+}, {
   "code": "PROJECTEDCRS[\"NAD83 / Massachusetts Mainland\",BASEGEOGCRS[\"NAD83\",TRF[\"North American Datum 1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,LENGTHUNIT[\"metre\",1]]],PRIMEMERIDIAN[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4269]],CONVERSION[\"SPCS83 Massachusetts Mainland zone (meter)\",PROJECTION[\"Lambert Conic Conformal (2SP)\",ID[\"EPSG\",9802]],PARAMETER[\"Latitude of false origin\",41,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8821]],PARAMETER[\"Longitude of false origin\",-71.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8822]],PARAMETER[\"Latitude of 1st standard parallel\",42.6833333333333,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8823]],PARAMETER[\"Latitude of 2nd standard parallel\",41.7166666666667,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8824]],PARAMETER[\"Easting at false origin\",200000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8826]],PARAMETER[\"Northing at false origin\",750000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8827]]],CS[Cartesian,2],AXIS[\"easting (X)\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"northing (Y)\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Engineering survey, topographic mapping.\"],AREA[\"United States (USA) - Massachusetts onshore - counties of Barnstable; Berkshire; Bristol; Essex; Franklin; Hampden; Hampshire; Middlesex; Norfolk; Plymouth; Suffolk; Worcester.\"],BBOX[41.46,-73.5,42.89,-69.86]],ID[\"EPSG\",26986]]",
   "value": {
     "projName": "Lambert Conic Conformal (2SP)",
