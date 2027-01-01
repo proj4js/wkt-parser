@@ -99,6 +99,22 @@ class PROJJSONBuilderBase {
     return { value, unit };
   }
 
+  static convertProjectionParameter(node) {
+    const parameter = this.convert(node);
+    if (!parameter.unit.conversion_factor) {
+      const unit = node.find((child) => Array.isArray(child) && child[0] === 'UNIT');
+      const name = parameter.name.replace(/_/g, ' ');
+      // Map projection angles without an explicit unit are in degrees (ISO 19162:2019, 9.3.4).
+      if (unit) {
+        parameter.unit = this.convertUnit(unit);
+      } else if (/^(latitude|longitude|azimuth|angle|co-latitude|initial longitude|zone width)\b/i.test(name) ||
+                 /^(spherical latitude|spherical longitude|central meridian|standard parallel|rectified grid angle)\b/i.test(name)) {
+        parameter.unit = 'degree';
+      }
+    }
+    return parameter;
+  }
+
   static convert(node, result = {}) {
 
     switch (node[0]) {
@@ -121,7 +137,9 @@ class PROJJSONBuilderBase {
           };
         }
 
-        const lengthUnitNode = node.find((child) => Array.isArray(child) && child[0] === 'LENGTHUNIT');
+        const lengthUnitNode = node.find(
+          (child) => Array.isArray(child) && (child[0] === 'LENGTHUNIT' || child[0] === 'UNIT')
+        );
         if (lengthUnitNode) {
           const unit = this.convertUnit(lengthUnitNode);
           result.coordinate_system.unit = unit; // Add unit to coordinate_system
@@ -232,7 +250,7 @@ class PROJJSONBuilderBase {
           : null;
         result.parameters = node
           .filter((child) => Array.isArray(child) && child[0] === 'PARAMETER')
-          .map((param) => this.convert(param));
+          .map((param) => this.convertProjectionParameter(param));
         break;
 
       case 'METHOD':
